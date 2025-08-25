@@ -1,0 +1,96 @@
+Algorithm: Sentence Analysis
+
+Objective:
+Read a sentence character by character, ending with a period (.), and determine:
+
+Sentence length
+
+Number of words
+
+Number of vowels
+
+Constraints:
+
+Use three counters (length, wordCount, vowelCount)
+
+Each character is processed separately
+
+The last character is a period
+
+Pseudo-code
+Start
+
+    // Initialize counters
+    length ← 0
+    wordCount ← 0
+    vowelCount ← 0
+
+    // Prompt user
+    display "Enter a sentence ending with a period:"
+    read character
+
+    // Loop until the period
+    while character ≠ '.'
+        length ← length + 1
+
+        // Count vowels
+        if character = 'a' or character = 'e' or character = 'i' 
+           or character = 'o' or character = 'u' 
+           or character = 'A' or character = 'E' or character = 'I' 
+           or character = 'O' or character = 'U' then
+            vowelCount ← vowelCount + 1
+        end if
+
+        // Count spaces for words
+        if character = ' ' then
+            wordCount ← wordCount + 1
+        end if
+
+        // Read next character
+        read character
+    end while
+
+    // Add last word
+    if length > 0 then
+        wordCount ← wordCount + 1
+    end if
+
+    // Include the period in the length
+    length ← length + 1
+
+    // Display results
+    display "Sentence length: ", length
+    display "Number of words: ", wordCount
+    display "Number of vowels: ", vowelCount
+
+End
+
+Explanation
+
+Counters:
+
+length counts every character including the period.
+
+vowelCount counts a, e, i, o, u (upper or lower case).
+
+wordCount counts spaces, then adds 1 for the last word.
+
+Reading character by character:
+
+Each character is read individually.
+
+The loop stops when the period is reached.
+
+Counting vowels:
+
+Each vowel found increments vowelCount.
+
+Counting words:
+
+Each space ' ' indicates a word boundary.
+
+After the loop, add 1 for the final word.
+
+Counting length:
+
+All characters, including the period, are counted.
